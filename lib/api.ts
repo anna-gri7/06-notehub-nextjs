@@ -42,3 +42,9 @@ export const deleteNote = async (id: Note["id"]): Promise<Note> => {
     const { data } = await api.delete<Note>(`/notes/${id}`);
     return data; 
 }
+
+export const fetchNoteById = async (id: string) => {
+  const res = await api.get<Note>(`/notes/${id}`);
+  return res.data;
+};
+    
