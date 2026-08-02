@@ -7,3 +7,17 @@ import {
 import Notes from './Notes.client';
 import { fetchNotes } from '@/lib/api';
 
+export default async function  NotesApp() {
+    const queryClient = new QueryClient()
+    
+    await queryClient.prefetchQuery({
+        queryKey: ['noteList', '', 1],
+      queryFn: () => fetchNotes('', 1),
+    });
+
+    return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Notes />
+    </HydrationBoundary>
+  );
+}

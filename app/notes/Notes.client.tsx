@@ -73,18 +73,3 @@ export default Notes;
 
 
 
-// import { useQuery,  keepPreviousData } from "@tanstack/react-query";
-// import { useParams } from 'next/navigation';
-// import { fetchNotes } from "@/lib/api";
-
-// const NoteDetailsClient = () => {
-//     const { id } = useParams<{ id: string }>();
-
-//     const { data, isLoading } = useQuery({
-//         queryKey: ['noteList', notes, currentPage],
-//         queryFn: () => fetchNotes(notes, currentPage),
-//         placeholderData: keepPreviousData,
-//         refetchOnMount: false,
-
-//     })
-// };
